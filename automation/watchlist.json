@@ -1,0 +1,616 @@
+{
+  "thresholds": {
+    "skill_max_lines": 400,
+    "skill_max_tokens": 3500,
+    "description_max_chars": 450,
+    "overlap_jaccard_warn": 0.35,
+    "stale_minor_gap": 2
+  },
+  "items": [
+    {
+      "id": "ponytail",
+      "name": "Ponytail",
+      "layer": "agent_tools",
+      "source": "github_release",
+      "repo": "DietrichGebert/ponytail",
+      "release_policy": "all",
+      "auto_sync": true,
+      "skill_files": [
+        "plugins/ponytail/plugin.json"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/ponytail/plugin.json",
+          "regex": "\"version\"\\s*:\\s*\"([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)\"",
+          "label": "ponytail plugin.json",
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "humanizer",
+      "name": "Humanizer",
+      "layer": "agent_tools",
+      "source": "github_release",
+      "repo": "blader/humanizer",
+      "release_policy": "all",
+      "auto_sync": true,
+      "skill_files": [
+        "skills/humanizer/SKILL.md"
+      ],
+      "pin_patterns": [
+        {
+          "file": "skills/humanizer/SKILL.md",
+          "regex": "version:\\s*\"?([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)\"?",
+          "label": "humanizer SKILL.md",
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "context-mode",
+      "name": "Context Mode",
+      "layer": "agent_tools",
+      "source": "github_release",
+      "repo": "mksglu/context-mode",
+      "release_policy": "all",
+      "skill_files": [
+        "claude/settings.template.json",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "rtk",
+      "name": "RTK (Claude Bash Hook)",
+      "layer": "agent_tools",
+      "source": "github_release",
+      "repo": "rtk-ai/rtk",
+      "release_policy": "all",
+      "skill_files": [
+        "claude/settings.template.json",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "layer": "agent_tools",
+      "source": "github_release",
+      "repo": "anthropics/claude-code",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "claude/settings.template.json",
+        "claude/CLAUDE.md",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "antigravity",
+      "name": "Google Antigravity App",
+      "layer": "agent_tools",
+      "source": "antigravity_changelog",
+      "url": "https://antigravity.google/docs/changelog.md",
+      "release_policy": "all",
+      "skill_files": [
+        "AGENTS.md",
+        "install.sh",
+        "sidecars/dotfiles-watch/sidecar.json"
+      ]
+    },
+    {
+      "id": "claude-seo",
+      "name": "claude-seo (upstream inspiration)",
+      "layer": "agent_tools",
+      "source": "github_release",
+      "repo": "AgriciDaniel/claude-seo",
+      "release_policy": "all",
+      "skill_files": [
+        "plugins/growth-marketing/skills/seo-geo/SKILL.md"
+      ]
+    },
+    {
+      "id": "marketingskills",
+      "name": "marketingskills (upstream inspiration)",
+      "layer": "agent_tools",
+      "source": "github_release",
+      "repo": "coreyhaines31/marketingskills",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/growth-marketing/skills/product-marketing/SKILL.md"
+      ]
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "oven-sh/bun",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/typescript-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "turborepo",
+      "name": "Turborepo",
+      "layer": "tech_stack",
+      "source": "npm",
+      "package": "turbo",
+      "repo": "vercel/turborepo",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/typescript-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "elysia",
+      "name": "ElysiaJS",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "elysiajs/elysia",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/typescript-developer/SKILL.md",
+        "plugins/typescript-developer/skills/module-structure/SKILL.md"
+      ]
+    },
+    {
+      "id": "drizzle-orm",
+      "name": "Drizzle ORM",
+      "layer": "tech_stack",
+      "source": "npm",
+      "package": "drizzle-orm",
+      "repo": "drizzle-team/drizzle-orm",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/typescript-developer/SKILL.md",
+        "plugins/backend-engineer/skills/database-sql/SKILL.md"
+      ]
+    },
+    {
+      "id": "biome",
+      "name": "Biome",
+      "layer": "tech_stack",
+      "source": "npm",
+      "package": "@biomejs/biome",
+      "repo": "biomejs/biome",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/typescript-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "zod",
+      "name": "Zod",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "colinhacks/zod",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/typescript-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "next",
+      "name": "Next.js",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "vercel/next.js",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/frontend-developer/SKILL.md"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/typescript-developer/skills/frontend-developer/SKILL.md",
+          "regex": "Next\\.js\\s+([0-9]+(?:\\.[0-9]+)?)",
+          "label": "frontend-developer Next.js pin",
+          "compare": "major"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "layer": "tech_stack",
+      "source": "npm",
+      "package": "react",
+      "repo": "facebook/react",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/frontend-developer/SKILL.md",
+        "plugins/typescript-developer/skills/atomic-design/SKILL.md"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/typescript-developer/skills/frontend-developer/SKILL.md",
+          "regex": "React\\s+([0-9]+(?:\\.[0-9]+)?)",
+          "label": "frontend-developer React pin",
+          "compare": "major"
+        }
+      ]
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "layer": "tech_stack",
+      "source": "npm",
+      "package": "svelte",
+      "repo": "sveltejs/svelte",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/frontend-developer/SKILL.md",
+        "plugins/typescript-developer/skills/atomic-design/SKILL.md"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/typescript-developer/skills/frontend-developer/SKILL.md",
+          "regex": "Svelte\\s+([0-9]+(?:\\.[0-9]+)?)",
+          "label": "frontend-developer Svelte pin",
+          "compare": "major"
+        }
+      ]
+    },
+    {
+      "id": "tailwindcss",
+      "name": "Tailwind CSS",
+      "layer": "tech_stack",
+      "source": "npm",
+      "package": "tailwindcss",
+      "repo": "tailwindlabs/tailwindcss",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/frontend-developer/SKILL.md"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/typescript-developer/skills/frontend-developer/SKILL.md",
+          "regex": "Tailwind(?:\\s+CSS)?\\s+v([0-9]+(?:\\.[0-9]+)?)",
+          "label": "frontend-developer Tailwind pin",
+          "compare": "major"
+        }
+      ]
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "layer": "tech_stack",
+      "source": "npm",
+      "package": "astro",
+      "repo": "withastro/astro",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/typescript-developer/skills/frontend-developer/SKILL.md",
+        "plugins/typescript-developer/skills/atomic-design/SKILL.md"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "layer": "tech_stack",
+      "source": "go_dl",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/golang-developer/skills/golang-developer/SKILL.md",
+        "plugins/golang-developer/plugin.json"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/golang-developer/plugin.json",
+          "regex": "Go\\s+([0-9]+\\.[0-9]+)",
+          "label": "golang-developer plugin.json Go pin",
+          "compare": "minor"
+        }
+      ]
+    },
+    {
+      "id": "chi",
+      "name": "go-chi/chi",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "go-chi/chi",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/golang-developer/skills/golang-developer/SKILL.md"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/golang-developer/skills/golang-developer/SKILL.md",
+          "regex": "chi/v([0-9]+)",
+          "label": "golang-developer chi major",
+          "compare": "major"
+        }
+      ]
+    },
+    {
+      "id": "pgx",
+      "name": "jackc/pgx",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "jackc/pgx",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/golang-developer/skills/golang-developer/SKILL.md"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/golang-developer/skills/golang-developer/SKILL.md",
+          "regex": "pgx/v([0-9]+)",
+          "label": "golang-developer pgx major",
+          "compare": "major"
+        }
+      ]
+    },
+    {
+      "id": "sqlc",
+      "name": "sqlc",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "sqlc-dev/sqlc",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/golang-developer/skills/golang-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "goose",
+      "name": "goose",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "pressly/goose",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/golang-developer/skills/golang-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "go-mcp-sdk",
+      "name": "MCP Go SDK",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "modelcontextprotocol/go-sdk",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/golang-developer/skills/golang-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter (Stable)",
+      "layer": "tech_stack",
+      "source": "flutter_stable",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/flutter-developer/skills/flutter-developer/SKILL.md",
+        "skills/mobile-store-cicd/SKILL.md"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/flutter-developer/plugin.json",
+          "regex": "Flutter\\s+([0-9]+)\\.x",
+          "label": "flutter-developer Flutter major",
+          "compare": "major"
+        }
+      ]
+    },
+    {
+      "id": "flutter_riverpod",
+      "name": "Riverpod (flutter_riverpod)",
+      "layer": "tech_stack",
+      "source": "pub_dev",
+      "package": "flutter_riverpod",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/flutter-developer/skills/flutter-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "freezed",
+      "name": "freezed",
+      "layer": "tech_stack",
+      "source": "pub_dev",
+      "package": "freezed",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/flutter-developer/skills/flutter-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "go_router",
+      "name": "go_router",
+      "layer": "tech_stack",
+      "source": "pub_dev",
+      "package": "go_router",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/flutter-developer/skills/flutter-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "fastlane",
+      "name": "Fastlane",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "fastlane/fastlane",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "skills/mobile-store-cicd/SKILL.md"
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "rust-lang/rust",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/rust-developer/skills/rust-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "axum",
+      "name": "Axum",
+      "layer": "tech_stack",
+      "source": "crates_io",
+      "package": "axum",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/rust-developer/skills/rust-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "sqlx",
+      "name": "SQLx",
+      "layer": "tech_stack",
+      "source": "crates_io",
+      "package": "sqlx",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/rust-developer/skills/rust-developer/SKILL.md",
+        "plugins/backend-engineer/skills/database-sql/SKILL.md"
+      ]
+    },
+    {
+      "id": "tokio",
+      "name": "Tokio",
+      "layer": "tech_stack",
+      "source": "crates_io",
+      "package": "tokio",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/rust-developer/skills/rust-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python (CPython)",
+      "layer": "tech_stack",
+      "source": "github_tags",
+      "repo": "python/cpython",
+      "tag_regex": "^v([0-9]+\\.[0-9]+\\.[0-9]+)$",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/python-developer/skills/python-developer/SKILL.md",
+        "plugins/python-developer/plugin.json"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/python-developer/plugin.json",
+          "regex": "Python\\s+([0-9]+\\.[0-9]+)",
+          "label": "python-developer Python pin",
+          "compare": "minor"
+        }
+      ]
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "astral-sh/uv",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/python-developer/skills/python-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "polars",
+      "name": "Polars",
+      "layer": "tech_stack",
+      "source": "pypi",
+      "package": "polars",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/python-developer/skills/python-data-analysis/SKILL.md"
+      ]
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "layer": "tech_stack",
+      "source": "pypi",
+      "package": "pandas",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/python-developer/skills/python-data-analysis/SKILL.md"
+      ],
+      "pin_patterns": [
+        {
+          "file": "plugins/python-developer/skills/python-data-analysis/SKILL.md",
+          "regex": "Pandas\\s+([0-9]+)\\.x",
+          "label": "python-data-analysis Pandas major",
+          "compare": "major"
+        }
+      ]
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "duckdb/duckdb",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/python-developer/skills/python-data-analysis/SKILL.md"
+      ]
+    },
+    {
+      "id": "pytest",
+      "name": "pytest",
+      "layer": "tech_stack",
+      "source": "pypi",
+      "package": "pytest",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "plugins/python-developer/skills/python-developer/SKILL.md"
+      ]
+    },
+    {
+      "id": "coolify",
+      "name": "Coolify",
+      "layer": "tech_stack",
+      "source": "github_release",
+      "repo": "coollabsio/coolify",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "skills/coolify-deploy/SKILL.md"
+      ]
+    },
+    {
+      "id": "firebase-tools",
+      "name": "firebase-tools (MCP)",
+      "layer": "mcp_packages",
+      "source": "npm",
+      "package": "firebase-tools",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "mcp/mcp_config.template.json"
+      ]
+    },
+    {
+      "id": "gcloud-mcp",
+      "name": "@google-cloud/gcloud-mcp",
+      "layer": "mcp_packages",
+      "source": "npm",
+      "package": "@google-cloud/gcloud-mcp",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "mcp/mcp_config.template.json"
+      ]
+    },
+    {
+      "id": "shadcn",
+      "name": "shadcn (CLI & MCP)",
+      "layer": "mcp_packages",
+      "source": "npm",
+      "package": "shadcn",
+      "release_policy": "minor_major",
+      "skill_files": [
+        "mcp/mcp_config.template.json",
+        "plugins/typescript-developer/skills/frontend-developer/SKILL.md",
+        "plugins/typescript-developer/skills/atomic-design/SKILL.md"
+      ]
+    }
+  ]
+}

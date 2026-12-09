@@ -1,15 +1,15 @@
 ---
 name: frontend-developer
 description: >-
-  Modern Frontend Engineering skill for Next.js 15+ (App Router, React 19) and Svelte 5 (Runes, SvelteKit, Astro)
+  Modern Frontend Engineering skill for Next.js 16+ (App Router, React 19) and Svelte 5 (Runes, SvelteKit, Astro)
   with Tailwind CSS v4 and shadcn/ui. Distills Vercel React best practices, Emil Kowalski design engineering,
   URL-driven table/filter state, BFF server actions, and accessibility gates.
   Use when building, refactoring, or reviewing web UI pages, data tables, forms, or client state.
 ---
 
-# Frontend Developer Skill (Next.js 15, React 19, Svelte 5, Tailwind v4)
+# Frontend Developer Skill (Next.js 16, React 19, Svelte 5, Tailwind v4)
 
-Frontend engineering guidelines for **Next.js 15+ (React 19)** and **Svelte 5 (Runes / SvelteKit / Astro)** with **Tailwind CSS v4** and **shadcn/ui**, integrating rules from `vercel-react-best-practices`, `emil-design-eng`, and `taste-skill`.
+Frontend engineering guidelines for **Next.js 16+ (React 19)** and **Svelte 5 (Runes / SvelteKit / Astro)** with **Tailwind CSS v4** and **shadcn/ui**, integrating rules from `vercel-react-best-practices`, `emil-design-eng`, and `taste-skill`.
 
 > **Component hierarchy & styling rules**: Always load and follow [atomic-design](../atomic-design/SKILL.md) (`atoms`, `molecules`, `organisms`, `{module}-{name}` naming, and zero call-site restyling).
 
@@ -26,7 +26,7 @@ Frontend engineering guidelines for **Next.js 15+ (React 19)** and **Svelte 5 (R
 
 ---
 
-## 2. Next.js 15+ & React 19 Best Practices (`vercel-react-best-practices`)
+## 2. Next.js 16+ & React 19 Best Practices (`vercel-react-best-practices`)
 
 1. **Server Components & BFF Data Access**:
    - Frontend apps never query the database directly. All mutations and authenticated calls go through thin Server Actions (`actions/{feature}.actions.ts`) wrapping the typed API client (`@repo/api-client`).

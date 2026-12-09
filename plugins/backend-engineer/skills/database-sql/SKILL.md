@@ -1,11 +1,10 @@
 ---
 name: database-sql
 description: >-
-  Database Engineering, PostgreSQL Optimization, and Backend Performance skill based on roadmap.sh/sql,
-  roadmap.sh/backend, roadmap.sh/backend-performance-best-practices, and Supabase Postgres best practices.
-  Enforces relational modeling, multi-tenant RLS & soft deletes, CUID2/UUIDv7 keys, atomic relative ledger updates,
+  Database Engineering, PostgreSQL Optimization, and Backend Performance skill.
+  Enforces relational modeling, multi-tenant RLS & soft deletes, CUID2/UUIDv7 keys, atomic ledger updates,
   B-Tree/GIN/HNSW indexing, N+1 prevention, EXPLAIN ANALYZE profiling, and zero-downtime migrations.
-  Use when writing SQL queries, designing schemas, configuring RLS, using Drizzle/SQLx/pgx, or tuning Postgres.
+  Use when writing SQL, designing schemas, configuring RLS, using Drizzle/SQLx/pgx, or tuning Postgres.
 ---
 
 # Database & PostgreSQL Engineering Skill

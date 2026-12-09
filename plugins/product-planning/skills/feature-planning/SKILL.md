@@ -22,8 +22,8 @@ Translates an approved PRD or feature specification into a **zero-ambiguity, fil
    - Never write vague steps like *"Add backend validation"* or *"Update the UI"*.
    - Every task must name the **exact file paths**, **function/method signatures**, **model/schema names**, **error codes**, and **test files** that prove the task is complete.
 2. **Follow Codebase Architecture Skills**:
-   - Backend modules must follow [`module-structure`](../../typescript-developer/skills/module-structure/SKILL.md) (`modules/{module}/{module}.{dto|model|repository|service|controller}.ts`, no barrel `index.ts`).
-   - UI components must follow [`atomic-design`](../../typescript-developer/skills/atomic-design/SKILL.md) (`components/{atoms,molecules,organisms}/{module}/{module}-{name}`, zero call-site restyling).
+   - Backend modules must follow [`module-structure`](../../../typescript-developer/skills/module-structure/SKILL.md) (`modules/{module}/{module}.{dto|model|repository|service|controller}.ts`, no barrel `index.ts`).
+   - UI components must follow [`atomic-design`](../../../typescript-developer/skills/atomic-design/SKILL.md) (`components/{atoms,molecules,organisms}/{module}/{module}-{name}`, zero call-site restyling).
 3. **Right-Sized, Independently Testable Tasks**:
    - Break work into vertical or layered slices where each task ends with a runnable check (`typecheck`, unit test, or integration test).
    - Fold boilerplate/scaffolding into the task that uses it; split large multi-subsystem specs into separate focused plans.

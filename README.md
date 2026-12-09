@@ -19,17 +19,25 @@ agent-dotfiles/
 │   ├── statusline.sh                 # [LATOE] status bar (ponytail + model + context + 5h/7d + cost)
 │   ├── ponytail-statusline.sh        # Ponytail mode badge helper
 │   └── mods/                         # Local Claude Code marketplace (context-pane side panel)
+├── automation/                       # Stdlib Python ecosystem watcher, mirror sync & skill auditor
+│   ├── watchlist.json                # Tracked agent tools, tech stacks, MCP packages & version pins
+│   ├── run_all.py                    # Single entrypoint (watch -> sync -> audit)
+│   ├── ECOSYSTEM_REPORT.md           # Generated release tracker report
+│   └── SKILL_AUDIT.md                # Generated token budget, stale pin, lint & secret audit
+├── sidecars/                         # Native Antigravity App Automations (~/.gemini/config/sidecars/)
+│   └── dotfiles-watch/sidecar.json   # Weekly Monday 08:00 WIB autonomous ecosystem & skill sync
 ├── skills/                           # Global standalone skills (shared across Claude & Antigravity)
 │   ├── boekti-bootstrap/             # Boekti init, wiki push, and CSV epic/story import
 │   ├── coolify-deploy/               # Coolify + Cloudflare deploy runbook (sanitized; keys in Boekti Vault)
-│   ├── humanizer/                    # Anti-AI writing rewrite guide (MIT)
+│   ├── dotfiles-maintainer/          # Runbook for updating skills, syncing mirrors & enforcing audits
+│   ├── humanizer/                    # Anti-AI writing rewrite guide (MIT, auto-synced from blader/humanizer)
 │   └── mobile-store-cicd/            # Flutter GitHub Actions -> Play Store & TestFlight CI/CD
 └── plugins/                          # Multi-skill engineering plugins
     ├── backend-engineer/             # backend-architecture, api-security, database-sql, cs-algorithms
     ├── flutter-developer/            # Flutter 3.x MVVM + Repository + Riverpod + freezed
     ├── golang-developer/             # Go 1.24+, chi/v5, pgx/v5, sqlc, goose, RLS Tx, MCP
     ├── growth-marketing/             # seo-geo, product-marketing
-    ├── ponytail/                     # Lazy senior developer mode (YAGNI / stdlib-first)
+    ├── ponytail/                     # Lazy senior developer mode (auto-synced from DietrichGebert/ponytail)
     ├── product-planning/             # prd-discovery, feature-planning
     ├── python-developer/             # python-developer, python-data-analysis
     ├── rust-developer/               # Rust 2024, Axum, SQLx, Tokio, WASM

@@ -1,0 +1,52 @@
+{
+  "display_name": "Dotfiles Ecosystem Watch",
+  "description": "Every Monday at 08:00 WIB: checks tool/plugin releases, syncs ponytail & humanizer mirrors, audits skill efficiency/lint/secrets, updates stale SKILL.md files, and pushes clean commits to main.",
+  "builtin": "schedule",
+  "restart_policy": "always",
+  "args": [
+    "CRON_TZ=Asia/Jakarta 0 8 * * 1",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "In ${repo_dir}, execute the dotfiles-maintainer runbook (skills/dotfiles-maintainer/SKILL.md): (1) git pull --ff-only; (2) run `python3 automation/run_all.py`; (3) inspect `automation/ECOSYSTEM_REPORT.md` and `automation/SKILL_AUDIT.md`; (4) for pending noteworthy updates, stale version pins, or skill bloat warnings, read official release notes/changelogs, update affected SKILL.md/plugin.json/AGENTS.md files concisely while keeping bodies <=400 lines and descriptions <=450 chars, and run `python3 automation/watch_ecosystem.py --ack <ids>` for reviewed updates; (5) run the mandatory safety gate `python3 automation/audit_skills.py --strict` and `python3 automation/test_automation.py`; (6) ONLY if the gate passes and `git status --porcelain` is non-empty, commit with a concise conventional commit message and `git push origin main`. If nothing changed, skip commit/push. If the gate fails, do NOT commit or push and report the exact errors."
+  ],
+  "arguments": [
+    {
+      "key": "repo_dir",
+      "description": "Local path to your agent-dotfiles repository",
+      "workspace_arg": {}
+    }
+  ],
+  "agent_permissions": {
+    "workspace_uris": [
+      "${repo_dir}"
+    ],
+    "access_grants": [
+      "command(git pull --ff-only)",
+      "command(git status)",
+      "command(git diff)",
+      "command(git add)",
+      "command(git commit)",
+      "command(git push origin main)",
+      "command(python3 automation/run_all.py)",
+      "command(python3 automation/watch_ecosystem.py)",
+      "command(python3 automation/sync_upstream.py)",
+      "command(python3 automation/audit_skills.py --strict)",
+      "command(python3 automation/test_automation.py)",
+      "command(gh api)",
+      "read_file(${repo_dir})",
+      "write_file(${repo_dir})",
+      "read_url(github.com)",
+      "read_url(api.github.com)",
+      "read_url(raw.githubusercontent.com)",
+      "read_url(registry.npmjs.org)",
+      "read_url(pypi.org)",
+      "read_url(crates.io)",
+      "read_url(pub.dev)",
+      "read_url(go.dev)",
+      "read_url(storage.googleapis.com)",
+      "read_url(antigravity.google)",
+      "read_url(docs.flutter.dev)"
+    ]
+  }
+}

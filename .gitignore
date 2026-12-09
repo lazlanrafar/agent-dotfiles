@@ -8,3 +8,5 @@
 settings.json
 mcp_config.json
 config.json
+__pycache__/
+*.pyc

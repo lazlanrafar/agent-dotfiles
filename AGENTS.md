@@ -8,11 +8,13 @@ This repository is the global, tool-agnostic source of truth for personal AI age
 
 | Path | Scope | Purpose |
 | --- | --- | --- |
-| `skills/` | Global (all agents) | Standalone `SKILL.md` skills: `boekti-bootstrap`, `coolify-deploy`, `humanizer`, `mobile-store-cicd` |
+| `skills/` | Global (all agents) | Standalone `SKILL.md` skills: `boekti-bootstrap`, `coolify-deploy`, `dotfiles-maintainer`, `humanizer`, `mobile-store-cicd` |
 | `plugins/` | Global / Antigravity | Multi-skill domain plugins (`backend-engineer`, `flutter-developer`, `golang-developer`, `growth-marketing`, `ponytail`, `product-planning`, `python-developer`, `rust-developer`, `typescript-developer`) |
+| `sidecars/` | Antigravity App | Scheduled Automations (`dotfiles-watch/sidecar.json`) symlinked into `~/.gemini/config/sidecars/` |
+| `automation/` | Maintenance engine | Zero-dependency Python 3 watcher (`watch_ecosystem.py`), mirror sync (`sync_upstream.py`), and skill/security auditor (`audit_skills.py`) |
 | `mcp/mcp_config.template.json` | Global (all agents) | Canonical sanitized MCP server registry (`boekti`, `coolify`, `github`, `kadocms`, `cloudflare`, `hostinger`, `sentry`, `firebase`, `gcloud`, `exa`, `shadcn`) |
 | `claude/` | Claude Code (`claude-personal`) | `CLAUDE.md`, `settings.template.json`, `statusline.sh`, `ponytail-statusline.sh`, and local marketplace `mods/` (`context-pane`) |
-| `install.sh` | Installer | Symlinks global `skills/` and `plugins/`, renders `claude/settings.template.json`, and seeds `mcp_config.json` |
+| `install.sh` | Installer | Symlinks global `skills/`, `plugins/`, and `sidecars/`, renders `claude/settings.template.json`, and seeds `mcp_config.json` |
 
 ## Boekti Vault Credential Map
 
@@ -105,8 +107,9 @@ Ensure the following CLIs exist on `PATH` before configuring Claude Code or Anti
    ```bash
    ./install.sh --antigravity
    ```
-   This symlinks `plugins/*` into `~/.gemini/config/plugins/`, `skills/*` into `~/.gemini/config/skills/`, and creates `~/.gemini/config/mcp_config.json` from `mcp/mcp_config.template.json` if missing.
+   This symlinks `plugins/*` into `~/.gemini/config/plugins/`, `skills/*` into `~/.gemini/config/skills/`, `sidecars/*` into `~/.gemini/config/sidecars/`, and creates `~/.gemini/config/mcp_config.json` from `mcp/mcp_config.template.json` if missing.
 2. Replace `${BOEKTI_TOKEN}`, `${COOLIFY_MCP_TOKEN}`, `${GITHUB_MCP_TOKEN}`, and `${KADOCMS_MCP_TOKEN}` in `~/.gemini/config/mcp_config.json` using values from Boekti Vault (or export them in the shell environment).
+3. Enable the scheduled automation in **Antigravity App**: open the **Automations** tab → find **Dotfiles Ecosystem Watch** under **Paused** → set `repo_dir` to your local `agent-dotfiles` folder → review `agent_permissions` → turn it **On** (and optionally click **Run Now** to verify).
 
 ### 4. Other Agents (Codex, OpenCode, Cursor, etc.)
 

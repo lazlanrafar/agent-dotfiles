@@ -1,10 +1,10 @@
 ---
 name: python-data-analysis
 description: >-
-  Python Data Analysis, Visualization, and Data Engineering skill based on roadmap.sh/python-data-analysis.
-  Enforces vectorized NumPy, Polars/Pandas 2.x (PyArrow), rigorous EDA (IQR, correlation, leakage prevention),
-  publication-grade Matplotlib/Seaborn/Plotly visualizations, Streamlit/Dash apps, and idempotent DuckDB/PySpark/Airflow pipelines.
-  Use whenever analyzing datasets, cleaning data, building charts/dashboards, or designing data pipelines in Python.
+  Python Data Analysis, Visualization, and Data Engineering skill (roadmap.sh/python-data-analysis).
+  Enforces vectorized NumPy, Polars/Pandas 3.x (PyArrow), rigorous EDA, Matplotlib/Seaborn/Plotly charts,
+  Streamlit/Dash apps, and idempotent DuckDB/PySpark/Airflow pipelines.
+  Use when analyzing datasets, building dashboards, or designing Python data pipelines.
 ---
 
 # Python Data Analysis Skill
@@ -20,7 +20,7 @@ Guidelines for data manipulation, statistical exploration, visualization, and da
 1. **Vectorization Over Loops**: Never use Python `for` loops, `.iterrows()`, or `.apply(axis=1)` for numeric or string column operations. Use vectorized expressions and broadcasting.
 2. **Polars / DuckDB First for Modern Workloads**:
    - Prefer **Polars** (`scan_parquet` + lazy expressions) or **DuckDB** for fast, multi-threaded, memory-efficient data processing.
-   - When using **Pandas 2.x**, enable `dtype_backend="pyarrow"` and use method chaining (`.assign()`, `.query()`, `.pipe()`) instead of in-place mutations that trigger `SettingWithCopyWarning`.
+   - When using **Pandas 3.x**, rely on default Copy-on-Write and Arrow-backed strings, prefer `dtype_backend="pyarrow"` where helpful, and use explicit method chaining (`.assign()`, `.query()`, `.pipe()`) instead of chained in-place mutations.
 3. **Storage Formats**: Use **Parquet** (or Arrow IPC) for intermediate and analytical storage. Avoid CSV for datasets >50 MB due to missing schema metadata and slow parsing.
 4. **Reproducibility**: Always seed random generators explicitly via `rng = np.random.default_rng(42)`.
 

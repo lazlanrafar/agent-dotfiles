@@ -2,11 +2,9 @@
 name: module-structure
 description: >-
   Feature-colocated module folder structure and strict layer boundary skill.
-  Enforces colocating all files of a domain feature in one folder (modules/{module}/)
-  using explicit {module}.{layer} file naming ({module}.controller, {module}.service,
-  {module}.repository, {module}.model, {module}.dto, {module}.test), banning barrel index
-  files inside modules, and enforcing one-way Controller -> Service -> Repository data flow.
-  Use whenever creating new features, organizing folders, adding API routes, or refactoring modules.
+  Enforces modules/{module}/{module}.{controller|service|repository|model|dto|test} naming,
+  bans barrel index files, and enforces one-way Controller -> Service -> Repository flow.
+  Use when creating features, organizing folders, adding API routes, or refactoring modules.
 ---
 
 # Module Structure & Layering Skill

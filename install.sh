@@ -69,7 +69,7 @@ link_item() {
 
 install_antigravity() {
   echo "==> Installing Antigravity config into ${GEMINI_DIR}..."
-  mkdir -p "${GEMINI_DIR}/plugins" "${GEMINI_DIR}/skills"
+  mkdir -p "${GEMINI_DIR}/plugins" "${GEMINI_DIR}/skills" "${GEMINI_DIR}/sidecars"
 
   for plugin_path in "${REPO_DIR}"/plugins/*; do
     [ -d "$plugin_path" ] || continue
@@ -83,6 +83,13 @@ install_antigravity() {
     local name
     name="$(basename "$skill_path")"
     link_item "$skill_path" "${GEMINI_DIR}/skills/${name}" "skill/${name}"
+  done
+
+  for sidecar_path in "${REPO_DIR}"/sidecars/*; do
+    [ -d "$sidecar_path" ] || continue
+    local name
+    name="$(basename "$sidecar_path")"
+    link_item "$sidecar_path" "${GEMINI_DIR}/sidecars/${name}" "sidecar/${name}"
   done
 
   local mcp_dest="${GEMINI_DIR}/mcp_config.json"
