@@ -1,67 +1,58 @@
 # Agent Dotfiles & Customizations
 
-Portable repository for AI agent customizations (skills, rules, plugins, and MCP configuration templates) for seamless multi-device migration.
+Global, portable repository for personal AI agent customizations — skills, plugins, Claude Code (`claude-personal`) configuration, local mods, and sanitized MCP templates — designed for fast multi-device setup.
 
-## Structure & Skill Taxonomy
+For full agent-executable installation steps (plugins, marketplaces, MCP commands, and Boekti Vault key mapping), see [AGENTS.md](./AGENTS.md).
+
+## Repository Structure
 
 ```text
 agent-dotfiles/
-├── install.sh                    # Symlinks plugins into ~/.gemini/config/plugins/
-├── .gitignore                    # Excludes local secrets and tokens
+├── AGENTS.md                         # Agent setup playbook (MCPs, plugins, mods, Vault map)
+├── install.sh                        # Installer (--all, --claude, --antigravity, --force)
+├── .gitignore                        # Excludes local secrets and rendered configs
 ├── mcp/
-│   └── mcp_config.template.json  # Sanitized MCP server configuration template
-└── plugins/
-    ├── rust-developer/
-    │   └── skills/
-    │       └── rust-developer/       # Rust 2024, ownership, lifetimes, Axum, SQLx, Tokio, WASM
-    ├── python-developer/
-    │   └── skills/
-    │       ├── python-developer/     # Python 3.12+, uv, PEP 723/735, ty/mypy, FastAPI, Anthropic AI
-    │       └── python-data-analysis/ # Vectorized NumPy, Polars/DuckDB, EDA, Plotly/Streamlit, Airflow
-    ├── golang-developer/
-    │   └── skills/
-    │       └── golang-developer/     # Go 1.24+/1.27, chi/v5, pgx/v5, sqlc, goose, RLS Tx, apperr, MCP
-    ├── typescript-developer/
-    │   └── skills/
-    │       ├── typescript-developer/ # Bun, Turborepo, ElysiaJS (Eden), Drizzle ORM, TypeBox/Zod
-    │       ├── frontend-developer/   # Next.js 15 (React 19), Svelte 5 Runes/SvelteKit, URL state, UI craft
-    │       ├── module-structure/     # Colocated modules/{module}/{module}.{controller|service|repository|model|dto}
-    │       └── atomic-design/        # components/{atoms,molecules,organisms}, {module}-{name}, zero restyling
-    ├── flutter-developer/
-    │   └── skills/
-    │       └── flutter-developer/    # Flutter 3.x MVVM + Repository + Riverpod + freezed + flutter_ui
-    ├── backend-engineer/
-    │   └── skills/
-    │       ├── backend-architecture/ # Clean Architecture, Modular Monolith, Caching, Kafka/RabbitMQ, RED
-    │       ├── api-security/         # REST/gRPC/GraphQL/SSE, RFC 7807, Cursor Pagination, JWT/Argon2id, BOLA
-    │       ├── database-sql/         # PostgreSQL, forced RLS initPlan, pgvector HNSW, CUID2, atomic ledgers
-    │       └── cs-algorithms/        # Big-O complexity, Hash/Heap/Deque/Trie/B-Tree, Graphs, Cache Locality
-    ├── growth-marketing/
-    │   └── skills/
-    │       ├── seo-geo/              # Technical SEO, JSON-LD Entity Schema, Core Web Vitals, llms.txt, GEO/AEO Citability
-    │       └── product-marketing/    # Conversion Copywriting (anti-AI-slop), Landing Page CRO, Pricing, Programmatic SEO
-    ├── product-planning/
-    │   └── skills/
-    │       ├── prd-discovery/        # Interactive Socratic interview (7 checkpoints), never assumes, outputs PRD / FEAT_*.md
-    │       └── feature-planning/     # File-by-file vertical-slice implementation plan (DB -> Repo -> Service -> Controller -> UI)
-    ├── caveman/                      # Ultra-concise communication & execution workflows
-    └── ponytail/                     # Lazy senior developer mode (YAGNI / stdlib-first)
+│   └── mcp_config.template.json      # Sanitized global MCP server registry
+├── claude/                           # Claude Code (claude-personal) configuration
+│   ├── CLAUDE.md                     # Personal Boekti workflow instructions
+│   ├── settings.template.json        # Hooks, statusLine, enabledPlugins, marketplaces, theme, autoMode
+│   ├── statusline.sh                 # [LATOE] status bar (ponytail + model + context + 5h/7d + cost)
+│   ├── ponytail-statusline.sh        # Ponytail mode badge helper
+│   └── mods/                         # Local Claude Code marketplace (context-pane side panel)
+├── skills/                           # Global standalone skills (shared across Claude & Antigravity)
+│   ├── boekti-bootstrap/             # Boekti init, wiki push, and CSV epic/story import
+│   ├── coolify-deploy/               # Coolify + Cloudflare deploy runbook (sanitized; keys in Boekti Vault)
+│   ├── humanizer/                    # Anti-AI writing rewrite guide (MIT)
+│   └── mobile-store-cicd/            # Flutter GitHub Actions -> Play Store & TestFlight CI/CD
+└── plugins/                          # Multi-skill engineering plugins
+    ├── backend-engineer/             # backend-architecture, api-security, database-sql, cs-algorithms
+    ├── flutter-developer/            # Flutter 3.x MVVM + Repository + Riverpod + freezed
+    ├── golang-developer/             # Go 1.24+, chi/v5, pgx/v5, sqlc, goose, RLS Tx, MCP
+    ├── growth-marketing/             # seo-geo, product-marketing
+    ├── ponytail/                     # Lazy senior developer mode (YAGNI / stdlib-first)
+    ├── product-planning/             # prd-discovery, feature-planning
+    ├── python-developer/             # python-developer, python-data-analysis
+    ├── rust-developer/               # Rust 2024, Axum, SQLx, Tokio, WASM
+    └── typescript-developer/         # typescript-developer, frontend-developer, module-structure, atomic-design
 ```
 
-## Setup on a New Machine
+## Quick Setup on a New Machine
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/lazlanrafar/agent-dotfiles.git ~/agent-dotfiles
-   cd ~/agent-dotfiles
+   git clone git@github.com:lazlanrafar/agent-dotfiles.git ~/Developer/agent-dotfiles
+   cd ~/Developer/agent-dotfiles
    ```
-2. Run the installer:
+2. Run the installer (installs both `~/.claude-personal` and `~/.gemini/config` by default):
    ```bash
    ./install.sh
+   # Or target one environment:
+   # ./install.sh --claude
+   # ./install.sh --antigravity
    ```
-3. Populate your MCP credentials in `~/.gemini/config/mcp_config.json` (Boekti token, Exa API key, etc.).
+3. Complete plugin installation and MCP token wiring by following [AGENTS.md](./AGENTS.md) (or ask your AI agent to read `AGENTS.md` and run the setup using tokens from Boekti Vault).
 
-## Division of Responsibility with Boekti (Online Memory)
+## Division of Responsibility with Boekti
 
-- **Git Repository (`agent-dotfiles`)**: Stores static execution rules, engineering skills, verification scripts, and toolchain configurations shared identically across machines.
-- **Boekti (`boekti.lazlanrafar.com`)**: Stores dynamic project memory, Architecture Decision Records (ADRs), sprint/backlog items, and project documentation accessed via the Boekti MCP server.
+- **Git Repository (`agent-dotfiles`, public)**: Static rules, skills, plugins, mods, scripts, and sanitized templates shared across machines. Zero raw secrets.
+- **Boekti (`boekti.lazlanrafar.com`, private)**: Encrypted Vault for MCP tokens and infra credentials, plus dynamic project memory, ADRs, tickets, and wiki docs.

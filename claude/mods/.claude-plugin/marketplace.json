@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "boneconsulting-mods",
+  "description": "Local mods written for this machine",
+  "owner": { "name": "Azlan", "email": "azlan@boneconsulting.com" },
+  "plugins": [
+    {
+      "name": "context-pane",
+      "source": "./context-pane",
+      "description": "Side pane with environment, live context breakdown, rate limit windows, MCP servers and skills."
+    }
+  ]
+}

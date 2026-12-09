@@ -1,0 +1,6 @@
+{
+  "name": "context-pane",
+  "version": "0.1.0",
+  "description": "Side pane with the live context breakdown, rate limit windows and session cost.",
+  "types": "./types/index.d.ts"
+}

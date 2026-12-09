@@ -1,21 +1,75 @@
 {
   "mcpServers": {
+    "boekti": {
+      "type": "http",
+      "url": "https://boekti.lazlanrafar.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BOEKTI_TOKEN}"
+      }
+    },
+    "coolify": {
+      "type": "http",
+      "url": "https://coolify.lazlanrafar.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${COOLIFY_MCP_TOKEN}"
+      }
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_MCP_TOKEN}"
+      }
+    },
+    "kadocms": {
+      "type": "http",
+      "url": "https://kado.lazlanrafar.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${KADOCMS_MCP_TOKEN}"
+      }
+    },
+    "cloudflare": {
+      "type": "http",
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
+    "hostinger": {
+      "type": "http",
+      "url": "https://mcp.hostinger.com"
+    },
+    "sentry": {
+      "type": "http",
+      "url": "https://mcp.sentry.dev/mcp"
+    },
+    "firebase": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "firebase-tools@latest",
+        "mcp"
+      ],
+      "env": {}
+    },
+    "gcloud": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@google-cloud/gcloud-mcp"
+      ],
+      "env": {}
+    },
     "exa": {
-      "serverUrl": "https://mcp.exa.ai/mcp"
+      "type": "http",
+      "url": "https://mcp.exa.ai/mcp"
     },
     "shadcn": {
+      "type": "stdio",
       "command": "npx",
       "args": [
         "shadcn@latest",
         "mcp"
-      ],
-      "disabled": false
-    },
-    "boekti": {
-      "url": "http://localhost:8080/mcp",
-      "headers": {
-        "Authorization": "Bearer ${BOEKTI_TOKEN:-YOUR_BOEKTI_BEARER_TOKEN}"
-      }
+      ]
     }
   }
 }

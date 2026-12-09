@@ -2,6 +2,9 @@
 *.local
 *.secret
 *.key
+*.bak
 .env
+.claude.json
+settings.json
 mcp_config.json
 config.json

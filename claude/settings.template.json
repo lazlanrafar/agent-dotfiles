@@ -1,0 +1,80 @@
+{
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "artifact-design": "off",
+    "artifact-diagramming": "off",
+    "artifact-capabilities": "off",
+    "anthropic-skills:backlog": "off",
+    "anthropic-skills:bone-create-ticket": "off",
+    "anthropic-skills:daily-input": "off",
+    "anthropic-skills:geo-app-review": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:morning": "off"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ]
+  },
+  "enableArtifact": false,
+  "statusLine": {
+    "type": "command",
+    "command": "{{CLAUDE_CONFIG_DIR}}/statusline.sh"
+  },
+  "enabledPlugins": {
+    "design@synced": false,
+    "engineering@synced": false,
+    "productivity@synced": false,
+    "data@synced": false,
+    "ponytail@ponytail": true,
+    "context-mode@context-mode": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "context-pane@boneconsulting-mods": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "context-mode": {
+      "source": {
+        "source": "github",
+        "repo": "mksglu/context-mode"
+      }
+    },
+    "boneconsulting-mods": {
+      "source": {
+        "source": "directory",
+        "path": "{{CLAUDE_CONFIG_DIR}}/mods"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "theme": "dark-ansi",
+  "autoMode": {
+    "allow": [
+      "$defaults"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(bun run db:push -- --force) targeting production DATABASE_URL",
+      "Bash(bun run db:seed) when DATABASE_URL is not local/dev"
+    ]
+  }
+}
