@@ -35,6 +35,7 @@
     },
     "bun": {
       "highlights": "To install Bun v1.4.5 | ```bash | curl -fsSL https://bun.com/install | bash | # or you can use npm",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "1.4.5",
       "pending_update": false,
       "published_at": "2026-11-19",
@@ -53,6 +54,7 @@
     },
     "claude-code": {
       "highlights": "- Added `lockedEffortLevel` to managed settings, so admins can lock the effort level for their organization | - Added Google sign-in in `/login` for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials | - Added warnings when a plugi\u2026",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "2.1.340",
       "pending_update": false,
       "published_at": "2026-12-08",
@@ -62,6 +64,7 @@
     },
     "claude-seo": {
       "highlights": "Fixes release for 2.7.0: the hook guard, the Stage 0 crawl and validation gate, and the Profound | and SE Ranking extensions, whose keys were stored but had no bundled way to be used. No new | features. | ### After updating, check these",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "2.7.1",
       "pending_update": false,
       "published_at": "2026-12-01",
@@ -71,6 +74,7 @@
     },
     "context-mode": {
       "highlights": "### Fixes | - fix: a Code Mode script call (repl_, toolu_cc_) gets its tool result whole and its Read allowed; the text is still indexed (#1471) | - fix: an unknown ctx_execute language names the value and the supported ids, apart from NO_RUNTIME (#1472) | ### Who gets this",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "2.2.11",
       "pending_update": false,
       "published_at": "2026-12-08",
@@ -106,6 +110,7 @@
     },
     "elysia": {
       "highlights": "## What's fixed | - emergency override latest as `1.4.31` instead of `2.0.0-rc.4` | **Full Changelog**: https://github.com/elysiajs/elysia/compare/1.4.31...1.4.32",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "1.4.32",
       "pending_update": false,
       "published_at": "2026-11-11",
@@ -123,11 +128,11 @@
       "url": "https://github.com/fastlane/fastlane/releases/tag/2.242.0"
     },
     "firebase-tools": {
-      "latest_version": "15.38.1",
+      "latest_version": "15.39.0",
       "pending_update": false,
       "published_at": "",
-      "raw_tag": "15.38.1",
-      "reviewed_version": "15.38.1",
+      "raw_tag": "15.39.0",
+      "reviewed_version": "15.39.0",
       "url": "https://www.npmjs.com/package/firebase-tools"
     },
     "flutter": {
@@ -198,6 +203,7 @@
     },
     "humanizer": {
       "highlights": "Humanizer 4.0.0 lets the skill add a specific detail where the text is generic, and it rewrites the skill's own instructions and examples to be clearer. | A rewrite may now contain a detail that was not in your text. If you rely on the old rule, stay on v3.1.0. | ## What changed | - The skill no longer forbids adding\u2026",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "4.0.0",
       "pending_update": false,
       "published_at": "2026-11-10",
@@ -207,6 +213,7 @@
     },
     "marketingskills": {
       "highlights": "Wire editorial review for press releases (#1066): | - **public-relations** (1.3.1 \u2192 1.3.2): new \"Passing Wire Editorial Review\" section in press-releases.md based on 15-release EIN Presswire campaign (Nov 2026). Covers patterns that get releases held (question/how-to headlines, \"you\" and \"we\" outside quotes, advertori\u2026",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "2.14.53",
       "pending_update": false,
       "published_at": "2026-12-09",
@@ -216,6 +223,7 @@
     },
     "next": {
       "highlights": "### Core Changes | - Add more metadata to agent upgrade telemetry: #99925 | - perf: reduce build tree view allocations: #99930 | - fix: classify collapsed generated paths from child routes: #99864",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "16.5.0",
       "pending_update": false,
       "published_at": "2026-12-02",
@@ -283,6 +291,7 @@
     },
     "rtk": {
       "highlights": "## [1.3.0](https://github.com/rtk-ai/rtk/compare/v1.2.1...v1.3.0) (2026-11-30) | ### Features | * add infra filters for terraform, nix, ansible, and opentofu ([29f09c3](https://github.com/rtk-ai/rtk/commit/29f09c3d820f4ca44a5eec56c0b89998af13731b)) | * **tracking:** measure recall output by invocation ([97e68d5](https\u2026",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "1.3.0",
       "pending_update": false,
       "published_at": "2026-11-30",
@@ -367,6 +376,7 @@
     },
     "zod": {
       "highlights": "## Commits: | - b500a2ee95134f81d74da7911d7378dd2853d042 4.6.7",
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
       "latest_version": "4.6.7",
       "pending_update": false,
       "published_at": "2026-10-12",

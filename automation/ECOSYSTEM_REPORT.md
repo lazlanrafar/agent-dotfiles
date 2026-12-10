@@ -4,7 +4,7 @@ Generated deterministically by `automation/watch_ecosystem.py`. State is stored 
 
 - **Tracked items**: 44
 - **Pending noteworthy updates**: 0
-- **Fetch errors**: 0
+- **Fetch errors**: 10
 
 ## Pending Noteworthy Updates
 
@@ -65,6 +65,19 @@ _None — all tracked tools match their last reviewed baseline._
 
 | Tool | Policy | Latest | Reviewed | Published | Auto-Sync | Release |
 | --- | --- | --- | --- | --- | --- | --- |
-| firebase-tools (MCP) | `minor_major` | `15.38.1` | `15.38.1` | — | no | [link](https://www.npmjs.com/package/firebase-tools) |
+| firebase-tools (MCP) | `minor_major` | `15.39.0` | `15.39.0` | — | no | [link](https://www.npmjs.com/package/firebase-tools) |
 | @google-cloud/gcloud-mcp | `minor_major` | `0.5.3` | `0.5.3` | — | no | [link](https://www.npmjs.com/package/@google-cloud/gcloud-mcp) |
 | shadcn (CLI & MCP) | `minor_major` | `4.24.1` | `4.24.1` | — | no | [link](https://www.npmjs.com/package/shadcn) |
+
+## Fetch Warnings
+
+- `humanizer` (Humanizer): `HTTPError: HTTP Error 403: Forbidden`
+- `context-mode` (Context Mode): `HTTPError: HTTP Error 403: Forbidden`
+- `rtk` (RTK (Claude Bash Hook)): `HTTPError: HTTP Error 403: Forbidden`
+- `claude-code` (Claude Code): `HTTPError: HTTP Error 403: Forbidden`
+- `claude-seo` (claude-seo (upstream inspiration)): `HTTPError: HTTP Error 403: Forbidden`
+- `marketingskills` (marketingskills (upstream inspiration)): `HTTPError: HTTP Error 403: Forbidden`
+- `bun` (Bun): `HTTPError: HTTP Error 403: Forbidden`
+- `elysia` (ElysiaJS): `HTTPError: HTTP Error 403: Forbidden`
+- `zod` (Zod): `HTTPError: HTTP Error 403: Forbidden`
+- `next` (Next.js): `HTTPError: HTTP Error 403: Forbidden`
